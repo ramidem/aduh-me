@@ -37,13 +37,19 @@ body {
 
 a,
 a:visited {
-  color: #c7372f;
+  color: var(--notes-accent);
   text-decoration: none;
 }
 
 a:hover,
 a:focus-visible {
   text-decoration: underline;
+}
+
+.note a:not(.note-card, .note-youtube) {
+  text-decoration: underline;
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 3px;
 }
 
 h1 {
@@ -67,8 +73,8 @@ li:last-child {
 }
 
 :root {
-  --notes-accent: #c7372f;
-  --notes-accent-light: #f3d3d1; --notes-selected: #e6e6e9;
+  --notes-accent: #f5a800;
+  --notes-accent-light: #fbdc99; --notes-selected: #fdecc8;
   --notes-sidebar: #f2f2f4;
   --notes-sidebar-active: #dcdcdf;
   --notes-line: #e4e4e7;
@@ -648,7 +654,7 @@ li:last-child > .note-row::after {
 }
 
 .note .task-list-item input[type="checkbox"]:checked {
-  background: var(--notes-accent) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4 8.5l2.5 2.5L12 5.5' fill='none' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 12px no-repeat;
+  background: var(--notes-accent) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4 8.5l2.5 2.5L12 5.5' fill='none' stroke='%231d1d1f' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 12px no-repeat;
   border-color: var(--notes-accent);
 }
 
