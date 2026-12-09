@@ -21,7 +21,7 @@
 }
 
 body {
-  background-color: whitesmoke;
+  background-color: var(--notes-page);
   color: #666;
   font-family: "Vollkorn", Georgia, serif;
 }
@@ -32,7 +32,7 @@ body {
   display: flex;
   flex-direction: column;
   padding: 3vw;
-  border: 2vw solid #f2f2f4;
+  border: 2vw solid var(--notes-sidebar);
 }
 
 a,
@@ -73,6 +73,16 @@ li:last-child {
 }
 
 :root {
+  color-scheme: light;
+  --notes-page: whitesmoke;
+  --notes-surface: #fff;
+  --notes-code: #f2f2f4;
+  --notes-pre: #f6f6f8;
+  --notes-input: #ececee;
+  --notes-hairline: #c7c7cc;
+  --notes-secondary: #555;
+  --notes-card: #fafafa;
+  --notes-shadow: rgb(0 0 0 / 8%);
   --notes-accent: #f5a800;
   --notes-accent-light: #fbdc99; --notes-selected: #fdecc8;
   --notes-sidebar: #f2f2f4;
@@ -82,6 +92,36 @@ li:last-child {
   --notes-muted: #616166;
   --font-display: "Vollkorn", Georgia, serif;
   --font-readable: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --notes-page: #000;
+  --notes-surface: #1c1c1e;
+  --notes-code: #2c2c2e;
+  --notes-pre: #232325;
+  --notes-input: #3a3a3c;
+  --notes-hairline: #48484a;
+  --notes-secondary: #c7c7cc;
+  --notes-card: #232325;
+  --notes-shadow: rgb(0 0 0 / 40%);
+  --notes-accent-light: #6b4f0d;
+  --notes-selected: #4a3a12;
+  --notes-sidebar: #2a2a2c;
+  --notes-sidebar-active: #3a3a3d;
+  --notes-line: #38383a;
+  --notes-text: #f5f5f7;
+  --notes-muted: #a1a1a6;
+}
+
+:root[data-theme="dark"] .note pre.astro-code {
+  --astro-code-token-comment: #8e8e93;
+  --astro-code-token-string: #7fd28a;
+  --astro-code-token-string-expression: #7fd28a;
+  --astro-code-token-function: #7db3ff;
+  --astro-code-token-parameter: #f5f5f7;
+  --astro-code-token-constant: #ffb454;
+  --astro-code-token-punctuation: #c7c7cc;
 }
 
 body {
@@ -257,10 +297,9 @@ body {
 
 .notes-sidebar-toggle {
   appearance: none;
-  background: #fff;
+  background: transparent;
   border: 0;
   border-radius: 8px;
-  box-shadow: 0 2px 10px rgb(0 0 0 / 8%);
   color: var(--notes-muted);
   cursor: pointer;
   display: flex;
@@ -269,6 +308,7 @@ body {
 
 .notes-sidebar-toggle:hover {
   background: var(--notes-sidebar);
+  box-shadow: 0 2px 10px var(--notes-shadow);
   color: var(--notes-text);
 }
 
@@ -290,7 +330,7 @@ body {
 }
 
 .notes-list {
-  background: #fff;
+  background: var(--notes-surface);
   grid-column: 2;
   border-bottom-left-radius: var(--notes-radius);
   border-right: 1px solid var(--notes-line);
@@ -310,12 +350,12 @@ body {
   z-index: 1;
 }
 
-.notes-share {
+.notes-share,
+.notes-theme {
   appearance: none;
-  background: #fff;
+  background: transparent;
   border: 0;
   border-radius: 8px;
-  box-shadow: 0 2px 10px rgb(0 0 0 / 8%);
   color: var(--notes-muted);
   cursor: pointer;
   display: flex;
@@ -323,21 +363,35 @@ body {
   position: relative;
 }
 
-.notes-share:hover {
+.notes-share:hover,
+.notes-theme:hover {
   background: var(--notes-sidebar);
+  box-shadow: 0 2px 10px var(--notes-shadow);
   color: var(--notes-text);
 }
 
-.notes-share:focus {
+.notes-share:focus,
+.notes-theme:focus {
   outline: none;
 }
 
-.notes-share:focus-visible {
+.notes-share:focus-visible,
+.notes-theme:focus-visible {
   box-shadow: 0 0 0 2px var(--notes-accent);
 }
 
+.notes-theme .notes-icon {
+  display: none;
+}
+
+:root[data-mode="system"] .notes-theme .icon-system,
+:root[data-mode="dark"] .notes-theme .icon-moon,
+:root[data-mode="light"] .notes-theme .icon-sun {
+  display: block;
+}
+
 .notes-share[data-copied]::after {
-  background: #fff;
+  background: var(--notes-surface);
   border-radius: 4px;
   color: var(--notes-muted);
   padding: 2px 6px;
@@ -358,7 +412,7 @@ body {
 }
 
 .notes-search-hint {
-  background: #fff;
+  background: var(--notes-surface);
   border-radius: 4px;
   color: var(--notes-muted);
   font: inherit;
@@ -384,7 +438,7 @@ body {
 }
 
 .notes-search input {
-  background: #ececee;
+  background: var(--notes-input);
   border: 0;
   border-radius: 6px;
   color: var(--notes-text);
@@ -487,7 +541,7 @@ li:last-child > .note-row::after {
 }
 
 .note-row[aria-current="true"] .note-row-meta {
-  color: #555;
+  color: var(--notes-secondary);
 }
 
 .note-row-meta time {
@@ -496,7 +550,7 @@ li:last-child > .note-row::after {
 }
 
 .notes-body {
-  background: #fff;
+  background: var(--notes-surface);
   border-bottom-right-radius: var(--notes-radius);
   border-top-right-radius: var(--notes-radius);
   display: flex;
@@ -643,7 +697,7 @@ li:last-child > .note-row::after {
 
 .note .task-list-item input[type="checkbox"] {
   appearance: none;
-  border: 1.5px solid #c7c7cc;
+  border: 1.5px solid var(--notes-hairline);
   border-radius: 50%;
   flex-shrink: 0;
   height: 14px;
@@ -672,7 +726,7 @@ li:last-child > .note-row::after {
 
 .note blockquote {
   border-left: 3px solid var(--notes-sidebar-active);
-  color: #555;
+  color: var(--notes-secondary);
   margin: 0 0 12px;
   padding: 0 0 0 14px;
 }
@@ -704,13 +758,13 @@ li:last-child > .note-row::after {
 }
 
 .note code {
-  background: #f2f2f4;
+  background: var(--notes-code);
   border-radius: 4px;
   padding: 1px 4px;
 }
 
 .note pre {
-  background: #f6f6f8;
+  background: var(--notes-pre);
   border-radius: 8px;
   line-height: 1.5;
   margin: 0 0 12px;
@@ -724,8 +778,8 @@ li:last-child > .note-row::after {
 }
 
 .note pre.astro-code {
-  --astro-code-foreground: #1d1d1f;
-  --astro-code-background: #f6f6f8;
+  --astro-code-foreground: var(--notes-text);
+  --astro-code-background: var(--notes-pre);
   --astro-code-token-comment: #8e8e93;
   --astro-code-token-keyword: var(--notes-accent);
   --astro-code-token-string: #2f7a3a;
@@ -753,7 +807,7 @@ li:last-child > .note-row::after {
 }
 
 .note th {
-  border-bottom-color: #c7c7cc;
+  border-bottom-color: var(--notes-hairline);
   font-weight: 600;
 }
 
@@ -838,7 +892,7 @@ li:last-child > .note-row::after {
 .note .note-card:visited,
 .note .note-card:hover {
   align-items: center;
-  background: #fafafa;
+  background: var(--notes-card);
   border: 1px solid var(--notes-line);
   border-radius: 10px;
   color: var(--notes-text);
@@ -1024,6 +1078,7 @@ li:last-child > .note-row::after {
 
   .notes-sidebar-toggle,
   .notes-share,
+  .notes-theme,
   .note .note-card {
     transition:
       background-color 0.15s ease,

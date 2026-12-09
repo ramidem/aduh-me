@@ -2,6 +2,7 @@ import { bindMediaGlobals, initMedia } from './media';
 import { bindSearchGlobals, initSearch } from './search';
 import { initShare } from './share';
 import { bindSidebarGlobals, initSidebar } from './sidebar';
+import { bindThemeGlobals, initTheme } from './theme';
 
 let destination = new URL(location.href);
 let listScroll = 0;
@@ -10,6 +11,7 @@ function initPage() {
 	initSidebar();
 	initSearch(destination);
 	initShare();
+	initTheme();
 	initMedia();
 }
 
@@ -34,4 +36,5 @@ document.addEventListener('astro:page-load', () => {
 bindSidebarGlobals();
 bindSearchGlobals();
 bindMediaGlobals();
+bindThemeGlobals();
 initPage();
