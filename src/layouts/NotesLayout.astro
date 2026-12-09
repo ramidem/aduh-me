@@ -27,7 +27,11 @@ const fullTitle = title ? `${title} • ${SITE_AUTHOR}` : homeTitle;
 		<script is:inline>
 			(() => {
 				const root = document.documentElement;
-				const mode = localStorage.getItem('theme') || 'system';
+				let mode = 'system';
+				try {
+					const value = localStorage.getItem('theme');
+					if (value === 'dark' || value === 'light') mode = value;
+				} catch {}
 				root.dataset.mode = mode;
 				root.dataset.theme = mode === 'system' ? (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : mode;
 			})();

@@ -17,6 +17,8 @@ Front matter:
 | `pinned`      | no       | `true` lists the note under Pinned and makes it the opening note on `/`.    |
 | `draft`       | no       | `true` shows the note in `npm run dev` and leaves it out of the build.      |
 
+Notes in `src/content/notes/drafts/` are gitignored, so they stay on this machine. Set `draft: true` in them too, so a local build leaves them out.
+
 `not-found.md` is the 404 page and never appears in the list. `folders` and `tags` cannot be note slugs.
 
 ## Commands

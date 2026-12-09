@@ -6,7 +6,10 @@ const dark = matchMedia('(prefers-color-scheme: dark)');
 const root = document.documentElement;
 
 const stored = (): Mode => {
-	const value = localStorage.getItem(KEY);
+	let value: string | null = null;
+	try {
+		value = localStorage.getItem(KEY);
+	} catch {}
 	return MODES.includes(value as Mode) ? (value as Mode) : 'system';
 };
 
@@ -23,8 +26,9 @@ export function initTheme() {
 	apply(stored());
 	document.querySelector('.notes-theme')?.addEventListener('click', () => {
 		const next = MODES[(MODES.indexOf(stored()) + 1) % MODES.length];
-		if (next === 'system') localStorage.removeItem(KEY);
-		else localStorage.setItem(KEY, next);
+		try {
+			localStorage.setItem(KEY, next);
+		} catch {}
 		apply(next);
 	});
 }
@@ -32,6 +36,9 @@ export function initTheme() {
 export function bindThemeGlobals() {
 	dark.addEventListener('change', () => {
 		if (stored() === 'system') apply('system');
+	});
+	addEventListener('storage', (event) => {
+		if (event.key === KEY) apply(stored());
 	});
 	document.addEventListener('astro:before-swap', (event) => {
 		const { documentElement } = (event as Event & { newDocument: Document }).newDocument;
