@@ -13,9 +13,9 @@ This site is never finished. Pages get added, rewritten or deleted, and ideas an
 
 ## What's here
 
-- [Resume](/resume/): where I've worked and what I shipped.
+- [Work history](/work-history/): where I've worked and what I shipped.
 - Notes: what I'm learning and building, newest first.
 
 ## Find me
 
-[GitHub](https://github.com/ramidem) · [LinkedIn](https://linkedin.com/in/med-aduh) · [im.ramidem@gmail.com](mailto:im.ramidem@gmail.com)
+[GitHub](https://github.com/ramidem) · [LinkedIn](https://linkedin.com/in/med-aduh) · [med@aduh.me](mailto:med@aduh.me)
