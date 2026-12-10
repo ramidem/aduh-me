@@ -579,6 +579,7 @@ li:last-child > .note-row::after {
 }
 
 .notes-body-scroll {
+  container-type: inline-size;
   overflow-y: auto;
   padding: 12px 48px 48px;
 }
@@ -764,7 +765,7 @@ li:last-child > .note-row::after {
 }
 
 :root[data-theme="dark"] .note .img-dark {
-  display: inline;
+  display: block;
 }
 
 .note code,
@@ -831,6 +832,17 @@ li:last-child > .note-row::after {
   margin: 0 0 16px;
 }
 
+.note-media {
+  --media-w: min(1360px, 100cqi);
+  background: var(--notes-pre);
+  border-radius: 8px;
+  margin: 8px 0 20px calc((100% - var(--media-w)) / 2);
+  min-height: 120px;
+  padding: 12px;
+  position: relative;
+  width: var(--media-w);
+}
+
 .note-figure video,
 .note-figure iframe,
 .note-youtube {
@@ -842,6 +854,79 @@ li:last-child > .note-row::after {
 .note-figure > img {
   display: block;
   margin: 0 auto;
+}
+
+.note-media > img {
+  cursor: zoom-in;
+  max-height: 80vh;
+  object-fit: contain;
+  transition: opacity 0.25s ease;
+}
+
+.note-media[data-state="loading"] > :is(img, video),
+.note-media:is([data-state="error"], [data-state="empty"]) > :is(img, video) {
+  opacity: 0;
+}
+
+.note-media:is([data-state="error"], [data-state="empty"]) > :is(img, video) {
+  height: 0;
+  min-height: 0;
+}
+
+.note-media:is([data-state="loading"], [data-state="error"], [data-state="empty"])::after {
+  align-items: center;
+  color: var(--notes-muted);
+  display: flex;
+  font-size: 13px;
+  inset: 0;
+  justify-content: center;
+  position: absolute;
+}
+
+.note-media[data-state="loading"]::after {
+  animation: note-media-spin 0.8s linear infinite;
+  border: 2px solid var(--notes-line);
+  border-radius: 50%;
+  border-top-color: var(--notes-muted);
+  content: "";
+  height: 22px;
+  inset: calc(50% - 13px) auto auto calc(50% - 13px);
+  width: 22px;
+}
+
+.note-media[data-state="error"]::after {
+  content: "Couldn't load this file";
+}
+
+.note-media[data-state="empty"]::after {
+  content: "No file here yet";
+}
+
+.note-media:has(figcaption)::after {
+  bottom: 24px;
+}
+
+@keyframes note-media-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.note-lightbox {
+  background: var(--notes-page);
+  cursor: zoom-out;
+  inset: 0;
+  position: fixed;
+  z-index: 100;
+}
+
+.note-lightbox img {
+  border-radius: 0;
+  left: 0;
+  max-width: none;
+  position: absolute;
+  top: 0;
+  transform-origin: 0 0;
 }
 
 .note-video video,
