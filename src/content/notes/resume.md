@@ -1,8 +1,10 @@
 ---
-title: Resume
+id: "MA-1"
+title: "Resume"
 date: 2026-06-30T00:00:00+08:00
-description: Experience
+description: "Experience"
 pinned: true
+source: writing/resume.md
 ---
 
 Full-Stack Engineer | Web Apps & AI Automation | React, Node.js
