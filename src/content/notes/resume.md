@@ -9,7 +9,7 @@ Full-Stack Engineer | Web Apps & AI Automation | React, Node.js
 
 Davao City, Philippines · [im.ramidem@gmail.com](mailto:im.ramidem@gmail.com) · [GitHub](https://github.com/ramidem) · [LinkedIn](https://linkedin.com/in/med-aduh)
 
-## [Symph](https://symph.co/)
+## Symph
 
 Software Engineer (Full-Stack) · Nov 2020 - Present · Remote
 
