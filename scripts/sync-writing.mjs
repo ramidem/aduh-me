@@ -133,7 +133,6 @@ if (!paths.length) {
 console.log(`synced: ${paths.join(', ')}`);
 if (flag !== '--push') process.exit(0);
 
-execFileSync('npm', ['run', 'build'], { stdio: 'ignore' });
 git('add', '-A', '--', ...paths);
 const count = new Set(paths.map((p) => basename(p, '.md'))).size;
 git(
