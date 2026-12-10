@@ -2,9 +2,10 @@
 id: "MA-1"
 title: "Resume"
 date: 2026-06-30T00:00:00+08:00
-description: "Experience"
+updated: 2026-12-10T00:00:00+08:00
+description: "Work experiences since I decided to turn this hobby into work"
 pinned: true
-source: writing/resume.md
+source: writing/work-history.md
 ---
 
 Full-Stack Engineer | Web Apps & AI Automation | React, Node.js
