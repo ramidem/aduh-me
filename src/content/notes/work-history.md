@@ -1,6 +1,6 @@
 ---
 id: "MA-1"
-title: "Resume"
+title: "Work History"
 date: 2026-06-30T00:00:00+08:00
 updated: 2026-12-10T00:00:00+08:00
 description: "Work experiences since I decided to turn this hobby into work"
