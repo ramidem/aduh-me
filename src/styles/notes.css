@@ -229,6 +229,13 @@ body {
   min-width: 200px;
 }
 
+.notes-sidebar > .notes-sidebar-close {
+  display: none;
+  position: absolute;
+  right: 8px;
+  top: 12px;
+}
+
 .notes-sidebar-title {
   align-items: flex-end;
   box-sizing: border-box;
@@ -1024,6 +1031,12 @@ li:last-child > .note-row::after {
 
   .notes-sidebar {
     padding-left: 12px;
+    position: relative;
+  }
+
+  .notes-sidebar > .notes-sidebar-close {
+    display: flex;
+    min-width: 0;
   }
 
   .notes-list,
