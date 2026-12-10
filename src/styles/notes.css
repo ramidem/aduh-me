@@ -758,6 +758,15 @@ li:last-child > .note-row::after {
   max-width: 100%;
 }
 
+.note .img-dark,
+:root[data-theme="dark"] .note .img-light {
+  display: none;
+}
+
+:root[data-theme="dark"] .note .img-dark {
+  display: inline;
+}
+
 .note code,
 .note pre {
   font-family: ui-monospace, "SF Mono", Menlo, monospace;

@@ -41,7 +41,7 @@ export function jsonLd(site: URL, note?: Note): Person | BlogPosting {
 		headline: note.data.title,
 		description: note.data.description,
 		datePublished: published,
-		dateModified: published,
+		dateModified: (note.data.updated ?? note.data.date).toISOString(),
 		author: { '@type': 'Person', name: SITE_AUTHOR },
 		mainEntityOfPage: new URL(noteUrl(note), site).href,
 	};

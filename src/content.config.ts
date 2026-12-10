@@ -7,6 +7,7 @@ const notes = defineCollection({
 	schema: z.object({
 		title: z.string(),
 		date: z.coerce.date(),
+		updated: z.coerce.date().optional(),
 		description: z.string(),
 		category: z.string().optional(),
 		pinned: z.boolean().default(false),

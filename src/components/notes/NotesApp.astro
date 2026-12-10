@@ -139,6 +139,11 @@ const months = groupByMonth(listed.filter((note) => !note.data.pinned));
 							<time class="note-date" datetime={current.data.date.toISOString()}>
 								{formatFullDate(current.data.date)}
 							</time>
+							{current.data.updated && (
+								<p class="note-date">
+									Updated <time datetime={current.data.updated.toISOString()}>{formatFullDate(current.data.updated)}</time>
+								</p>
+							)}
 							<h1>{current.data.title}</h1>
 							<slot />
 						</article>
