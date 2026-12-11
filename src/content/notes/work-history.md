@@ -10,11 +10,11 @@ source: writing/work-history.md
 ## Symph
 
 Software Engineer (Full-Stack) · Nov 2020 - Jun 2026 · Remote
-
 - Shipped full-stack and AI-assisted work on client platforms in finance, retail, HR and healthcare (React, TypeScript, Next.js, Node.js, NestJS, Google Cloud), reviewing code so each team shipped with confidence.
 
 ### Financial Services Operations Platform 
-Jan 2021 - Nov 2025 · Software Engineer (Symph) · [mlhuillier.com](https://mlhuillier.com)
+[mlhuillier.com](https://mlhuillier.com) · Jan 2021 - Nov 2025
+Software Engineer (*Symph*)
 
 - Built watchlist screening, receipts, and send-out/payout workflows for a nationwide remittance network (React, Node.js, NestJS, MySQL), so branch staff could clear customers and release transfers with fewer back-and-forths.
 - Developed NestJS/Nx microservices and API integrations, streamed PDF/CSV reports for balances and fund transfers, and added OTP-protected checkout, so branches shared one set of services and payments stayed secure.
