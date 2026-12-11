@@ -15,9 +15,11 @@ Software Engineer (Full-Stack) · Nov 2020 - Jun 2026 · Remote
 ### Financial Services Operations Platform 
 [mlhuillier.com](https://mlhuillier.com) · Jan 2021 - Nov 2025
 Software Engineer (*Symph*)
-
-- Built watchlist screening, receipts, and send-out/payout workflows for a nationwide remittance network (React, Node.js, NestJS, MySQL), so branch staff could clear customers and release transfers with fewer back-and-forths.
-- Developed NestJS/Nx microservices and API integrations, streamed PDF/CSV reports for balances and fund transfers, and added OTP-protected checkout, so branches shared one set of services and payments stayed secure.
+- Maintained and improved money transfer flows (sendout, payout, cancellation, return-to-sender, dormancy) across every transfer state, so branch staff could resolve each case without workarounds.
+- Developed KYC verification with ID/photo capture, watchlist screening and anti-money-laundering prompts, embedding compliance checks directly into the counter transaction.
+- Built shared customer and watchlist microservices (NestJS, Nx) as a single source of customer data, ensuring every product screened against the same record.
+- Delivered streamed PDF/CSV financial reports for bank/vault balances and fund transfers, rolled up by branch, area, region and zone, giving finance on-demand reports at every management level.
+- Built an online shop checkout (Next.js, NestJS) with MCash and PayMongo payments and branch pickup, letting customers buy online and collect in store.
 
 ### HRIS / Payroll Platform
 Feb 2026 - Jun 2026 · AI Product Engineer (Symph) · [alignlyhq.com](https://alignlyhq.com)
