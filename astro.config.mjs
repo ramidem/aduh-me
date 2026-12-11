@@ -4,6 +4,9 @@ import sitemap from '@astrojs/sitemap';
 
 export default defineConfig({
   site: 'https://aduh.me',
+  redirects: {
+    '/resume': '/work-history/',
+  },
   integrations: [
     sitemap({
       filter: (page) => {
