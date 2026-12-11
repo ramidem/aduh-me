@@ -7,6 +7,20 @@ pinned: true
 source: writing/work-history.md
 ---
 
+I'm a full-stack engineer with over five years at Symph, building web apps and AI-assisted tools for clients in finance, HR, healthcare and retail. I work mostly in TypeScript with React, Next.js, Node.js and NestJS, on things like money transfer flows, shared backend services, payment checkouts, role-based access and financial reports. Lately I lead builds with AI coding tools, and I've delivered a client project on-site in Singapore.
+
+<div class="note-card-block">
+<a class="note-card" href="/med-aduh-resume.pdf" download>
+<span class="note-card-text">
+<strong>Download my resume</strong>
+<span class="note-card-description">PDF, 2 pages.</span>
+<span class="note-card-host">aduh.me</span>
+</span>
+</a>
+</div>
+
+---
+
 ## Symph
 
 Software Engineer (Full-Stack) · Nov 2020 - Jun 2026 · Remote
