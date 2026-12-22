@@ -1,0 +1,16 @@
+Privacy Policy — aduh.me
+Effective Date: 2026-12-22
+
+This application is a personal automation tool operated by Med (med@aduh.me) for private inbox and calendar workflows.
+
+Data Accessed
+- Google account data (such as Gmail messages and Google Calendar events) is accessed solely via authorized OAuth scopes for the owner's own accounts.
+
+Data Use & Storage
+- Data is processed strictly for personal automation and notification workflows.
+- No personal data is sold, shared with third parties, or used for advertising or model training.
+- Access tokens and workflow state are stored locally on the owner's self-hosted infrastructure.
+
+Revocation & Contact
+- You can revoke access at any time from your Google Account permissions settings (https://myaccount.google.com/permissions).
+- Contact: med@aduh.me

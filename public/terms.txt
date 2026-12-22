@@ -1,0 +1,14 @@
+Terms of Service — aduh.me
+Effective Date: 2026-12-22
+
+1. Scope
+This application is a private personal automation service operated by Med (med@aduh.me).
+
+2. Use
+Access is restricted to the owner and authorized family accounts for personal productivity, email triage, and calendar management.
+
+3. Availability & Liability
+The service is provided as-is without warranty of uninterrupted availability.
+
+4. Contact
+Questions or requests: med@aduh.me
