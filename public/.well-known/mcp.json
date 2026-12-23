@@ -1,0 +1,9 @@
+{
+  "name": "aduh-me",
+  "version": "1.0.0",
+  "description": "Med Aduh — Software engineer building full-stack product systems and operational tools.",
+  "transport": {
+    "type": "streamable-http",
+    "url": "https://aduh.me/mcp"
+  }
+}
