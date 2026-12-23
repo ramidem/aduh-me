@@ -108,8 +108,20 @@ async function handleToolCall(
 					text: JSON.stringify(
 						{
 							name: 'Med Aduh',
-							role: 'Software engineer',
-							tagline: 'Software engineer building full-stack product systems and operational tools.',
+							role: 'AI Automation & Full-Stack Engineer',
+							tagline:
+								'AI automation expert helping businesses get more clients, leads, and revenue with automated workflows and custom web tools.',
+							skills: [
+								'AI automation',
+								'lead generation automation',
+								'AI workflow automation',
+								'CRM automation',
+								'n8n',
+								'LLM agents',
+								'TypeScript',
+								'Next.js',
+								'Node.js',
+							],
 							location: 'Davao City, Philippines',
 							website: 'https://aduh.me',
 							llmsTxt: 'https://aduh.me/llms.txt',

@@ -9,7 +9,7 @@ export const GET: APIRoute = async ({ site }) => {
 		'',
 		`> ${SITE_TAGLINE}`,
 		'',
-		`${SITE_AUTHOR} (${SITE_ROLE}) — full-stack web apps and AI-assisted tools. Contact: med@aduh.me · GitHub: https://github.com/ramidem · LinkedIn: https://linkedin.com/in/med-aduh`,
+		`${SITE_AUTHOR} (${SITE_ROLE}) — helping businesses get more clients, leads, and revenue with AI automation, lead-response workflows, CRM/API integrations, and custom web software. Contact: med@aduh.me · GitHub: https://github.com/ramidem · LinkedIn: https://linkedin.com/in/med-aduh`,
 		'',
 		'## Notes',
 		'',

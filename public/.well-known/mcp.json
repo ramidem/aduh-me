@@ -1,7 +1,7 @@
 {
   "name": "aduh-me",
   "version": "1.0.0",
-  "description": "Med Aduh — Software engineer building full-stack product systems and operational tools.",
+  "description": "Med Aduh — AI automation expert helping businesses get more clients, leads, and revenue with automated workflows and custom web tools.",
   "transport": {
     "type": "streamable-http",
     "url": "https://aduh.me/mcp"
