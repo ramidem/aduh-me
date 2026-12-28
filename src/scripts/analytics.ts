@@ -1,37 +1,49 @@
-import { SITE_GOATCOUNTER } from '../consts';
+import { SITE_GA_ID } from '../consts';
 
-type GoatCounter = {
-	endpoint?: string;
-	path?: () => string;
-	count?: (vars: { path: string }) => void;
-	bind_events?: () => void;
-};
+type Gtag = (...args: unknown[]) => void;
 
 declare global {
 	interface Window {
-		goatcounter?: GoatCounter;
+		dataLayer?: unknown[];
+		gtag?: Gtag;
 	}
 }
 
 function trackPage() {
-	if (!import.meta.env.PROD) return;
+	if (!import.meta.env.PROD || !SITE_GA_ID) return;
 
-	window.goatcounter = {
-		endpoint: `https://${SITE_GOATCOUNTER}.goatcounter.com/count`,
-		path: () => location.pathname,
+	window.dataLayer = window.dataLayer || [];
+	window.gtag = function gtag(...args: unknown[]) {
+		window.dataLayer?.push(args);
 	};
+
+	window.gtag('js', new Date());
+	window.gtag('config', SITE_GA_ID, { send_page_view: false });
 
 	const script = document.createElement('script');
 	script.async = true;
-	script.src = 'https://gc.zgo.at/count.js';
+	script.src = `https://www.googletagmanager.com/gtag/js?id=${SITE_GA_ID}`;
 	document.head.append(script);
 
-	let counted = location.pathname;
+	let lastPath = '';
 	document.addEventListener('astro:page-load', () => {
-		window.goatcounter?.bind_events?.();
-		if (location.pathname === counted) return;
-		counted = location.pathname;
-		window.goatcounter?.count?.({ path: counted });
+		const path = `${location.pathname}${location.search}`;
+		if (path === lastPath) return;
+		lastPath = path;
+		window.gtag?.('event', 'page_view', {
+			page_location: location.href,
+			page_path: path,
+			page_title: document.title,
+		});
+	});
+
+	document.addEventListener('click', (event) => {
+		const button = (event.target as Element | null)?.closest<HTMLButtonElement>('.notes-share');
+		if (!button) return;
+		window.gtag?.('event', 'share', {
+			method: 'note_share',
+			item_id: button.dataset.path ?? location.pathname,
+		});
 	});
 }
 
