@@ -13,9 +13,10 @@ function trackPage() {
 	if (!import.meta.env.PROD || !SITE_GA_ID) return;
 
 	window.dataLayer = window.dataLayer || [];
-	window.gtag = function gtag(...args: unknown[]) {
-		window.dataLayer?.push(args);
-	};
+	function gtag() {
+		window.dataLayer?.push(arguments);
+	}
+	window.gtag = gtag as unknown as Gtag;
 
 	window.gtag('js', new Date());
 	window.gtag('config', SITE_GA_ID, { send_page_view: false });
