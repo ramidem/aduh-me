@@ -3,6 +3,7 @@ id: "MA-3"
 title: "Start here"
 date: 2026-11-20T00:00:00+08:00
 description: "Who I am and what this site is"
+category: "about"
 pinned: true
 source: writing/start-here.md
 ---
@@ -14,6 +15,7 @@ This site is never finished. Pages get added, rewritten or deleted, and ideas an
 ## What's here
 
 - [Work history](/work-history/): where I've worked and what I shipped.
+- [Building aduh.me](/building-aduh-me/): how this site is set up.
 - Notes: what I'm learning and building, newest first.
 
 ## Find me

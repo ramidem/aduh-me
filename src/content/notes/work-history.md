@@ -3,6 +3,7 @@ id: "MA-1"
 title: "Work History"
 date: 2026-06-30T00:00:00+08:00
 description: "Work experiences since I decided to turn this hobby into work"
+category: "about"
 pinned: true
 source: writing/work-history.md
 ---
