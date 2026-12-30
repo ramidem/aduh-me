@@ -12,6 +12,8 @@ I built `aduh.me` as an Apple Notes-inspired personal site and digital garden, h
 
 Instead of managing a separate dashboard for my writing, my posts live in Obsidian and sync straight to the site.
 
+<figure class="note-figure note-media"><img src="/images/notes/building-aduh-me/building-aduh-me-folders.webp" alt="The about folder on aduh.me: folder list, note list and the Start here note"></figure>
+
 ## What's in place
 
 - **Apple Notes look & feel:** Amber accent, dark/light mode, fullscreen images, custom favicons, and mobile-friendly folder navigation (you can see all the note styles in [Hello, notes](/hello-notes/)).
